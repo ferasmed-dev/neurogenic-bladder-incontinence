@@ -5,7 +5,7 @@
 // hydronephrosis. Side panels show what only some disorders use: blood pressure in autonomic dysreflexia, the
 // wet-night calendar in enuresis and the «DI MEARÉ» factors in functional incontinence.
 // Built once per entity and language, then only updated, so every change is eased.
-import { stage, set, txt, show, place, hot, clamp, esc, KIDNEY, KIDNEY_CUT } from './kit.js';
+import { stage, set, txt, show, place, hot, clamp, esc, KIDNEY, KIDNEY_CUT, asset } from './kit.js';
 
 const DIMEARE = ['delirio', 'infeccion', 'medicacion', 'diuresis', 'atrofia', 'restriccion', 'estrenimiento'];
 const BLADDER = 'M0 0 C -58 -4 -96 -40 -96 -96 C -96 -158 -50 -190 0 -190 C 50 -190 96 -158 96 -96 C 96 -40 58 -4 0 0 Z';
@@ -17,9 +17,9 @@ function build(e, tr) {
   const tick = (y, t) => `<line x1="54" y1="${y}" x2="64" y2="${y}" stroke="var(--axis)"/><text x="50" y="${y + 4}" text-anchor="end" class="small">${t}</text>`;
   const kidney = (i) => {
     const [x, y] = KID[i];
-    return `<g filter="url(#rel)"><g style="transform: translate(${x}px, ${y}px) scale(${i ? -0.42 : 0.42}, 0.42)">
+    return `<g><g style="transform: translate(${x}px, ${y}px) scale(${i ? -0.42 : 0.42}, 0.42)">
       <path data-r="k${i}" d="${KIDNEY}" fill="url(#gKid)" stroke="#6A201C" stroke-width="2" vector-effect="non-scaling-stroke"/>${KIDNEY_CUT}
-      <ellipse data-r="kp${i}" cx="-26" cy="0" rx="10" ry="16" fill="url(#gUri)" stroke="#B98A2E" vector-effect="non-scaling-stroke"/>
+      <ellipse data-r="kp${i}" cx="-12" cy="16" rx="10" ry="16" opacity="0" fill="url(#gUri)" stroke="#B98A2E" vector-effect="non-scaling-stroke"/>
     </g></g>
     <path data-r="u${i}" d="" stroke="#D9A08C" stroke-width="3" fill="none" filter="url(#rel)"/>`;
   };
@@ -28,12 +28,11 @@ function build(e, tr) {
       <text x="${484.5 + i * 34}" y="274" text-anchor="middle" style="font-size:15px;font-weight:700">${'DIMEARÉ'[i]}</text></g>`).join('');
   return `<svg viewBox="0 0 720 420" role="img" aria-label="${L('aria')}">
   <g data-r="cortex">
-    <path d="M25 47C19 31 33 14 54 10C78 4 106 12 116 30C123 43 117 54 105 58C100 67 88 71 77 66C65 72 50 69 45 61C34 61 28 55 25 47Z" fill="url(#gBrn)" stroke="#8E5A50" stroke-width="1.5" filter="url(#rel)"/>
-    <path d="M45 61C58 58 68 52 84 52M66 11C64 20 71 25 67 34T71 50M50 14C48 22 55 26 51 34T53 46M34 24C36 32 43 32 41 41M82 11C80 19 88 24 84 32S91 42 87 48M97 17C95 25 103 28 99 36S106 46 103 54M58 66C64 62 72 63 78 59M88 61C94 57 98 58 103 54M29 42C33 45 36 50 34 55" fill="none" stroke="#9C5E50" stroke-width="1.3" stroke-linecap="round"/><path d="M64 68C65 78 62 84 63 90M81 66C80 78 82 84 81 90" fill="none" stroke="#C9A071" stroke-width="3"/>
-    <text x="128" y="36" class="small">${L('cortex')}</text>
+    <path d="M22 72C10 46 26 16 62 10C96 6 126 26 130 50" fill="none" stroke="none" stroke-width="4" stroke-linecap="round"/><image href="${asset('brain.webp')}" x="14" y="8" width="116.571" height="102"/>
+    <text x="136" y="36" class="small">${L('cortex')}</text>
   </g>
   <path data-r="cp" d="M72 72 V 86" stroke="var(--s1)" stroke-width="2.5"/>
-  <g data-r="pons"><circle cx="72" cy="96" r="10" fill="var(--s1)" stroke="var(--tissue-line)" stroke-width="1.5"/><text x="90" y="100" class="small">${L('pontino')}</text></g>
+  <g data-r="pons"><circle cx="74" cy="82" r="9" fill="var(--s1)" stroke="var(--tissue-line)" stroke-width="1.5"/><text x="136" y="88" class="small">${L('pontino')}</text></g>
   <rect x="64" y="108" width="16" height="250" rx="8" fill="url(#gCrd)" stroke="#8A6A3C"/><path d="M72 114V350" stroke="#C98F86" stroke-width="4" stroke-linecap="round" opacity=".75"/><path d="M64 130l-7 5M80 130l7 5M64 147l-7 5M80 147l7 5M64 164l-7 5M80 164l7 5M64 181l-7 5M80 181l7 5M64 198l-7 5M80 198l7 5M64 215l-7 5M80 215l7 5M64 232l-7 5M80 232l7 5M64 249l-7 5M80 249l7 5M64 266l-7 5M80 266l7 5M64 283l-7 5M80 283l7 5M64 300l-7 5M80 300l7 5M64 317l-7 5M80 317l7 5M64 334l-7 5M80 334l7 5" stroke="#C9A05A" stroke-width="1.6" stroke-linecap="round"/>
   ${tick(150, 'T6')}${tick(206, 'T10–L2')}${tick(300, 'S2–S4')}
   <path data-r="pathUp" d="M72 108 V 200" stroke="var(--s1)" stroke-width="2.5"/>
@@ -76,7 +75,7 @@ export function drawSchematic(box, e, pt, tr) {
   const ly = { cerebro: 40, medula: g.alto === 0 ? 252 : 128, sacra: 306 }[loc];
   show(R.lesion, ly !== undefined);
   if (ly !== undefined) {
-    set(R.lesionBox, { y: ly - 8 }); set(R.lesionT, loc === 'cerebro' ? { x: 128, y: 58 } : { x: 98, y: ly + 4 });
+    set(R.lesionBox, { y: ly - 8 }); set(R.lesionT, loc === 'cerebro' ? { x: 136, y: 58 } : { x: 98, y: ly + 4 });
     set(R.lesionX, { d: `M66 ${ly - 5} l12 10 M78 ${ly - 5} l-12 10` });
   }
   hot(R.cortex.querySelector('path'), loc === 'cerebro' || loc === 'nino'); hot(R.cortex.querySelector('text'), loc === 'cerebro' || loc === 'nino');
@@ -108,11 +107,11 @@ export function drawSchematic(box, e, pt, tr) {
   const h = Math.min(4, g.hidro || 0);
   for (let i = 0; i < 2; i++) {
     hot(R[`k${i}`], h > 0.5);
-    set(R[`kp${i}`], { rx: 8 + 6 * h, ry: 12 + 9 * h });
+    set(R[`kp${i}`], { rx: 8 + 6 * h, ry: 12 + 9 * h, opacity: clamp(h * 2, 0, 0.92) });
     const [kx, ky] = KID[i];
     const hx = kx + (i ? 11 : -11);
     const bx = NX + 74 * s, by = NY - (i ? 46 : 62) * s;
-    set(R[`u${i}`], { d: `M${hx} ${ky + 4} C ${hx - 6} ${ky + 110} ${bx + 90} ${by} ${bx} ${by}`, 'stroke-width': 3 + 2.2 * h, stroke: h > 0.5 ? 'var(--hot)' : '#D9A08C' });
+    set(R[`u${i}`], { d: `M${hx} ${ky + 17} C ${hx - 6} ${ky + 110} ${bx + 90} ${by} ${bx} ${by}`, 'stroke-width': 3 + 2.2 * h, stroke: h > 0.5 ? 'var(--hot)' : '#D9A08C' });
   }
   txt(R.hydro, `${tr('schem.hidro')} ${h.toFixed(1)} / 4`); hot(R.hydro, h > 0.5);
   // side panels

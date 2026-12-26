@@ -161,4 +161,6 @@ Circled numbers in the page open the source of a fact.
 - Dorsher PT, McIntosh PM. Neurogenic Bladder. *Adv Urol*, 2012. https://pmc.ncbi.nlm.nih.gov/articles/PMC3287034/
 - Betts JG et al. *Anatomy and Physiology 2e*, 25.2 Gross Anatomy of Urine Transport. OpenStax, 2022 (CC BY 4.0). https://openstax.org/books/anatomy-and-physiology-2e/pages/25-2-gross-anatomy-of-urine-transport
 
-Drawings are original vector work; no figure was copied or traced. The model and its values did not change with the redesign.
+- Human Reference Atlas 3D reference organs (HuBMAP, CC BY 4.0, by Kristen Browne and Heidi Schlehlein, built from the Visible Human): [Kidney, Male, Left v1.3](https://doi.org/10.48539/HBM759.JKKF.434), [Ureter, Male, Left v1.2](https://doi.org/10.48539/HBM434.VLQJ.299), [Brain, Male v1.4](https://doi.org/10.48539/HBM538.NKCT.649). Cut, coloured, lit and rendered in Blender for this simulator (`assets/`); colours and surface texture are ours.
+
+The other drawings are original vector work; no figure was copied or traced. The model and its values did not change with the redesign.
